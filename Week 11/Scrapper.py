@@ -39,7 +39,12 @@ def get_car_data(car):
 
 # function to save data on csv file
 def save_to_csv(data, filename):
-    pass
+    import csv
+
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=["name", "price"])
+        writer.writeheader()
+        writer.writerows(data)
 
 
 
